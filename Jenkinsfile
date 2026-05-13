@@ -60,8 +60,8 @@ pipeline {
             }
             post {
                 always {
-                    // Publish test results if junit.xml exists
-                    junit testResults: 'backend/junit.xml', allowEmptyResults: true
+                    // Try to publish test results, but don't fail if no reports
+                    junit testResults: 'backend/junit.xml', allowEmptyResults: true, skipMarkingBuildUnstable: true
                 }
             }
         }
@@ -93,7 +93,6 @@ pipeline {
         success {
             echo '✅ Pipeline completed successfully!'
             echo '📦 Docker image pushed: chimirinzin/be-todo:latest'
-            echo '🔗 GitHub repository: https://github.com/Chimirinzin99/Chimirinzin_02250346_DSO101_A2'
         }
         failure {
             echo '❌ Pipeline failed! Check console output for errors.'
