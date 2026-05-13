@@ -9,7 +9,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 git branch: 'main',
-                    url: 'https://github.com/Chimirinzin99/Chimirinzin_02250346_WEB101.git',
+                    url: 'https://github.com/Chimirinzin99/Chimirinzin_02250346_DSO101_A2.git',
                     credentialsId: 'github-creds'
             }
         }
