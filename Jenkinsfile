@@ -66,6 +66,7 @@ pipeline {
     post {
         success {
             echo '✅ Pipeline completed successfully!'
+            echo '📦 Docker image pushed: chimirinzin/be-todo:latest'
         }
         failure {
             echo '❌ Pipeline failed! Check console output for errors.'
